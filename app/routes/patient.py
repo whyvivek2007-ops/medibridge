@@ -26,42 +26,33 @@ def dashboard():
 @login_required
 def profile():
 
-    profile = PatientProfile.query.filter_by(
-        user_id=current_user.id
-    ).first()
+    profile = PatientProfile.query.filter_by(user_id=current_user.id).first()
 
     if request.method == "POST":
 
-        age = request.form.get("age")
-        blood_group = request.form.get("blood_group")
-        allergies = request.form.get("allergies")
-        medications = request.form.get("medications")
-        emergency_contact = request.form.get("emergency_contact")
-        medical_conditions = request.form.get("medical_conditions")
-
         if not profile:
-            profile = PatientProfile(
-                user_id=current_user.id
-            )
+            profile = PatientProfile(user_id=current_user.id)
 
-        profile.age = age
-        profile.blood_group = blood_group
-        profile.allergies = allergies
-        profile.medications = medications
-        profile.emergency_contact = emergency_contact
-        profile.medical_conditions = medical_conditions
+        profile.age = request.form.get("age")
+        profile.blood_group = request.form.get("blood_group")
+        profile.allergies = request.form.get("allergies")
+        profile.medications = request.form.get("medications")
+        profile.emergency_contact = request.form.get("emergency_contact")
+        profile.medical_conditions = request.form.get("medical_conditions")
+
+        profile.share_blood_group = "share_blood_group" in request.form
+        profile.share_allergies = "share_allergies" in request.form
+        profile.share_medications = "share_medications" in request.form
+        profile.share_medical_conditions = "share_medical_conditions" in request.form
+        profile.share_emergency_contact = "share_emergency_contact" in request.form
 
         db.session.add(profile)
         db.session.commit()
 
-        flash("Profile saved successfully", "success")
-
+        flash("Profile and privacy preferences saved successfully", "success")
         return redirect(url_for("patient.profile"))
 
-    return render_template(
-        "patient/profile.html",
-        profile=profile
-    )
+    return render_template("patient/profile.html", profile=profile)
 
 
 @patient_bp.route("/qr")
@@ -69,7 +60,6 @@ def profile():
 def qr_page():
 
     token = generate_token()
-
     expiry_time = datetime.utcnow() + timedelta(hours=24)
 
     qr_record = QRToken(

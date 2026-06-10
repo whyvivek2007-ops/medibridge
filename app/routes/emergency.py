@@ -9,7 +9,6 @@ emergency_bp = Blueprint("emergency", __name__)
 
 @emergency_bp.route("/emergency/<token>")
 def emergency_view(token):
-
     qr_record = QRToken.query.filter_by(token=token).first()
 
     if not qr_record:
