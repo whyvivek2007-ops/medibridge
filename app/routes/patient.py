@@ -1,19 +1,66 @@
-from flask import Blueprint
+from flask import Blueprint, render_template, request, flash, redirect, url_for
+from flask_login import login_required, current_user
+from app.extensions import db
+from app.models.patient import PatientProfile
 
 patient_bp = Blueprint("patient", __name__)
 
+
 @patient_bp.route("/")
 def index():
-    return "MediBridge home working"
+    return render_template("index.html")
+
 
 @patient_bp.route("/dashboard")
+@login_required
 def dashboard():
-    return "Dashboard working"
+    profile = PatientProfile.query.filter_by(user_id=current_user.id).first()
+    return render_template("dashboard.html", profile=profile)
 
-@patient_bp.route("/profile")
+
+@patient_bp.route("/profile", methods=["GET", "POST"])
+@login_required
 def profile():
-    return "Profile page working"
+
+    profile = PatientProfile.query.filter_by(
+        user_id=current_user.id
+    ).first()
+
+    if request.method == "POST":
+
+        age = request.form.get("age")
+        blood_group = request.form.get("blood_group")
+        allergies = request.form.get("allergies")
+        medications = request.form.get("medications")
+        emergency_contact = request.form.get("emergency_contact")
+        medical_conditions = request.form.get("medical_conditions")
+
+        if not profile:
+            profile = PatientProfile(
+                user_id=current_user.id
+            )
+
+        profile.age = age
+        profile.blood_group = blood_group
+        profile.allergies = allergies
+        profile.medications = medications
+        profile.emergency_contact = emergency_contact
+        profile.medical_conditions = medical_conditions
+
+        db.session.add(profile)
+        db.session.commit()
+
+        flash("Profile saved successfully", "success")
+
+        return redirect(url_for("patient.profile"))
+
+    return render_template(
+        "patient/profile.html",
+        profile=profile
+    )
+
 
 @patient_bp.route("/qr")
-def qr():
-    return "QR page working"
+@login_required
+def qr_page():
+    return render_template("patient/qr.html")
