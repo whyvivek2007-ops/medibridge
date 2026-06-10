@@ -1,7 +1,11 @@
 from flask import Blueprint, render_template, request, flash, redirect, url_for
 from flask_login import login_required, current_user
+from datetime import datetime, timedelta
+
 from app.extensions import db
 from app.models.patient import PatientProfile
+from app.models.qr_token import QRToken
+from app.services.qr_service import generate_token, generate_qr_code
 
 patient_bp = Blueprint("patient", __name__)
 
@@ -63,4 +67,30 @@ def profile():
 @patient_bp.route("/qr")
 @login_required
 def qr_page():
-    return render_template("patient/qr.html")
+
+    token = generate_token()
+
+    expiry_time = datetime.utcnow() + timedelta(hours=24)
+
+    qr_record = QRToken(
+        user_id=current_user.id,
+        token=token,
+        expires_at=expiry_time
+    )
+
+    db.session.add(qr_record)
+    db.session.commit()
+
+    emergency_url = request.host_url + "emergency/" + token
+
+    qr_image = generate_qr_code(
+        emergency_url,
+        f"{token}.png"
+    )
+
+    return render_template(
+        "patient/qr.html",
+        qr_image=qr_image,
+        token=token,
+        expiry=expiry_time
+    )
