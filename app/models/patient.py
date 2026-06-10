@@ -16,3 +16,13 @@ class PatientProfile(db.Model):
     emergency_contact = db.Column(db.String(20))
 
     medical_conditions = db.Column(db.Text)
+
+    share_blood_group = db.Column(db.Boolean, default=True)
+
+    share_allergies = db.Column(db.Boolean, default=True)
+
+    share_medications = db.Column(db.Boolean, default=True)
+
+    share_medical_conditions = db.Column(db.Boolean, default=True)
+
+    share_emergency_contact = db.Column(db.Boolean, default=True)
