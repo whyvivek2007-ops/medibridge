@@ -10,28 +10,14 @@
         <h4>Patient Summary</h4>
 
         {% if profile %}
-
             <p><strong>Blood Group:</strong> {{ profile.blood_group }}</p>
+            <p><strong>Emergency Contact:</strong> {{ profile.emergency_contact }}</p>
 
-            <p><strong>Emergency Contact:</strong>
-            {{ profile.emergency_contact }}</p>
-
-            <a href="/profile" class="btn btn-primary">
-                Edit Profile
-            </a>
-
-            <a href="/qr" class="btn btn-success">
-                Generate QR
-            </a>
-
+            <a href="/profile" class="btn btn-primary">Edit Profile</a>
+            <a href="/qr" class="btn btn-success">Generate QR</a>
         {% else %}
-
             <p>No profile found.</p>
-
-            <a href="/profile" class="btn btn-warning">
-                Complete Profile
-            </a>
-
+            <a href="/profile" class="btn btn-warning">Complete Profile</a>
         {% endif %}
 
     </div>
