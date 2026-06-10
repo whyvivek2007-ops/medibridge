@@ -2,17 +2,50 @@
 
 {% block content %}
 
-<div class="card shadow">
-    <div class="card-body">
-        <h3>Generate Emergency QR</h3>
-        <p>This page will generate a time-limited emergency QR code.</p>
+<div class="row justify-content-center">
 
-        <div class="alert alert-info">
-            QR generation backend will be added in the next step.
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0">Emergency QR Code</h3>
+            </div>
+
+            <div class="card-body text-center">
+
+                <p class="lead">
+                    Share this QR code only for emergency access.
+                </p>
+
+                <img
+                    src="{{ url_for('static', filename=qr_image) }}"
+                    class="img-fluid mb-3"
+                    style="max-width:300px;"
+                >
+
+                <hr>
+
+                <p>
+                    <strong>Token:</strong>
+                    {{ token }}
+                </p>
+
+                <p>
+                    <strong>Expires:</strong>
+                    {{ expiry }}
+                </p>
+
+                <a href="/dashboard" class="btn btn-primary">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
         </div>
 
-        <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
     </div>
+
 </div>
 
 {% endblock %}
