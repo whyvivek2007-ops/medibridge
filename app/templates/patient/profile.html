@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Patient Health Profile</h3>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Age</label>
+                        <input
+                            type="number"
+                            name="age"
+                            class="form-control"
+                            value="{{ profile.age if profile else '' }}"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Blood Group</label>
+                        <input
+                            type="text"
+                            name="blood_group"
+                            class="form-control"
+                            value="{{ profile.blood_group if profile else '' }}"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Allergies</label>
+                        <textarea
+                            name="allergies"
+                            class="form-control"
+                            rows="3"
+                        >{{ profile.allergies if profile else '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Medications</label>
+                        <textarea
+                            name="medications"
+                            class="form-control"
+                            rows="3"
+                        >{{ profile.medications if profile else '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Medical Conditions</label>
+                        <textarea
+                            name="medical_conditions"
+                            class="form-control"
+                            rows="3"
+                        >{{ profile.medical_conditions if profile else '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Emergency Contact</label>
+                        <input
+                            type="text"
+                            name="emergency_contact"
+                            class="form-control"
+                            value="{{ profile.emergency_contact if profile else '' }}"
+                        >
+                    </div>
+
+                    <button class="btn btn-success">
+                        Save Profile
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
