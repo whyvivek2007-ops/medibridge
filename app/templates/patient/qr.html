@@ -3,20 +3,14 @@
 {% block content %}
 
 <div class="row justify-content-center">
-
     <div class="col-md-8">
-
         <div class="card shadow">
-
             <div class="card-header bg-success text-white">
                 <h3 class="mb-0">Emergency QR Code</h3>
             </div>
 
             <div class="card-body text-center">
-
-                <p class="lead">
-                    Share this QR code only for emergency access.
-                </p>
+                <p class="lead">Share this QR code only for emergency access.</p>
 
                 <img
                     src="{{ url_for('static', filename=qr_image) }}"
@@ -26,26 +20,19 @@
 
                 <hr>
 
-                <p>
-                    <strong>Token:</strong>
-                    {{ token }}
-                </p>
+                <p><strong>Token:</strong> {{ token }}</p>
+                <p><strong>Expires:</strong> {{ expiry }}</p>
 
-                <p>
-                    <strong>Expires:</strong>
-                    {{ expiry }}
-                </p>
+                <a href="/emergency/{{ token }}" class="btn btn-danger" target="_blank">
+                    Open Emergency Page
+                </a>
 
                 <a href="/dashboard" class="btn btn-primary">
                     Back to Dashboard
                 </a>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}
