@@ -2,34 +2,44 @@
 
 {% block content %}
 
-<div class="card shadow border-danger">
-    <div class="card-header bg-danger text-white">
-        <h3 class="mb-0">Emergency Medical Information</h3>
+<div class="container">
+
+    <div class="card shadow-lg border-danger">
+
+        <div class="card-header bg-danger text-white">
+            <h2>🚑 Emergency Medical Information</h2>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-warning">
+                Emergency access only.
+            </div>
+
+            {% if profile.share_blood_group %}
+                <p><strong>Blood Group:</strong> {{ profile.blood_group }}</p>
+            {% endif %}
+
+            {% if profile.share_allergies %}
+                <p><strong>Allergies:</strong> {{ profile.allergies }}</p>
+            {% endif %}
+
+            {% if profile.share_medications %}
+                <p><strong>Medications:</strong> {{ profile.medications }}</p>
+            {% endif %}
+
+            {% if profile.share_medical_conditions %}
+                <p><strong>Medical Conditions:</strong> {{ profile.medical_conditions }}</p>
+            {% endif %}
+
+            {% if profile.share_emergency_contact %}
+                <p><strong>Emergency Contact:</strong> {{ profile.emergency_contact }}</p>
+            {% endif %}
+
+        </div>
+
     </div>
 
-    <div class="card-body">
-
-        {% if profile.share_blood_group %}
-            <p><strong>Blood Group:</strong> {{ profile.blood_group }}</p>
-        {% endif %}
-
-        {% if profile.share_allergies %}
-            <p><strong>Allergies:</strong> {{ profile.allergies }}</p>
-        {% endif %}
-
-        {% if profile.share_medications %}
-            <p><strong>Medications:</strong> {{ profile.medications }}</p>
-        {% endif %}
-
-        {% if profile.share_medical_conditions %}
-            <p><strong>Medical Conditions:</strong> {{ profile.medical_conditions }}</p>
-        {% endif %}
-
-        {% if profile.share_emergency_contact %}
-            <p><strong>Emergency Contact:</strong> {{ profile.emergency_contact }}</p>
-        {% endif %}
-
-    </div>
 </div>
 
 {% endblock %}
