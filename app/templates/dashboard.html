@@ -2,23 +2,58 @@
 
 {% block content %}
 
-<h2 class="mb-4">Welcome, {{ current_user.full_name }}</h2>
+<h2 class="mb-4">
+    Welcome, {{ current_user.full_name }}
+</h2>
 
-<div class="card shadow mb-4">
-    <div class="card-body">
+<div class="row">
 
-        <h4>Patient Summary</h4>
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-body text-center">
 
-        {% if profile %}
-            <p><strong>Blood Group:</strong> {{ profile.blood_group }}</p>
-            <p><strong>Emergency Contact:</strong> {{ profile.emergency_contact }}</p>
+                <h4>🩸 Blood Group</h4>
 
-            <a href="/profile" class="btn btn-primary">Edit Profile</a>
-            <a href="/qr" class="btn btn-success">Generate QR</a>
-        {% else %}
-            <p>No profile found.</p>
-            <a href="/profile" class="btn btn-warning">Complete Profile</a>
-        {% endif %}
+                {% if profile %}
+                    <h3>{{ profile.blood_group }}</h3>
+                {% else %}
+                    <p>Not Added</p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-body text-center">
+
+                <h4>📞 Emergency Contact</h4>
+
+                {% if profile %}
+                    <h3>{{ profile.emergency_contact }}</h3>
+                {% else %}
+                    <p>Not Added</p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow">
+    <div class="card-body text-center">
+
+        <h4>MediBridge Actions</h4>
+
+        <a href="/profile" class="btn btn-primary m-2">
+            Edit Profile
+        </a>
+
+        <a href="/qr" class="btn btn-success m-2">
+            Generate QR
+        </a>
 
     </div>
 </div>

@@ -2,37 +2,47 @@
 
 {% block content %}
 
-<div class="row justify-content-center">
-    <div class="col-md-8">
-        <div class="card shadow">
-            <div class="card-header bg-success text-white">
-                <h3 class="mb-0">Emergency QR Code</h3>
-            </div>
+<div class="container">
 
-            <div class="card-body text-center">
-                <p class="lead">Share this QR code only for emergency access.</p>
+    <div class="card shadow-lg">
 
-                <img
-                    src="{{ url_for('static', filename=qr_image) }}"
-                    class="img-fluid mb-3"
-                    style="max-width:300px;"
-                >
-
-                <hr>
-
-                <p><strong>Token:</strong> {{ token }}</p>
-                <p><strong>Expires:</strong> {{ expiry }}</p>
-
-                <a href="/emergency/{{ token }}" class="btn btn-danger" target="_blank">
-                    Open Emergency Page
-                </a>
-
-                <a href="/dashboard" class="btn btn-primary">
-                    Back to Dashboard
-                </a>
-            </div>
+        <div class="card-header bg-success text-white">
+            <h2>📱 Emergency QR Code</h2>
         </div>
+
+        <div class="card-body text-center">
+
+            <p class="lead">
+                Share this QR code only during emergencies.
+            </p>
+
+            <img src="{{ url_for('static', filename=qr_image) }}"
+                 class="img-fluid mb-4"
+                 style="max-width:300px;">
+
+            <div class="alert alert-info">
+                This QR code allows emergency responders
+                to access the information you chose to share.
+            </div>
+
+            <p>
+                <strong>Token:</strong><br>
+                {{ token }}
+            </p>
+
+            <p>
+                <strong>Expires:</strong><br>
+                {{ expiry }}
+            </p>
+
+            <a href="/dashboard" class="btn btn-primary">
+                Back to Dashboard
+            </a>
+
+        </div>
+
     </div>
+
 </div>
 
 {% endblock %}

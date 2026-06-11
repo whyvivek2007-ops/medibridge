@@ -2,19 +2,74 @@
 
 {% block content %}
 
-<div class="text-center mt-5">
-    <h1 class="fw-bold">MediBridge</h1>
-    <p class="lead">
-        Generate a privacy-controlled, time-limited emergency QR code
-        for important health information.
-    </p>
+<div class="container">
 
-    {% if current_user.is_authenticated %}
-        <a href="/dashboard" class="btn btn-primary btn-lg">Go to Dashboard</a>
-    {% else %}
-        <a href="/register" class="btn btn-primary btn-lg">Get Started</a>
-        <a href="/login" class="btn btn-outline-success btn-lg">Login</a>
-    {% endif %}
+    <div class="text-center py-5">
+        <h1 class="display-3 fw-bold text-primary">
+            MediBridge
+        </h1>
+
+        <p class="lead mt-3">
+            Privacy-controlled emergency medical QR system.
+        </p>
+
+        <p class="text-muted">
+            Generate secure QR codes that allow emergency responders
+            to access only the medical information you choose to share.
+        </p>
+
+        {% if current_user.is_authenticated %}
+            <a href="/dashboard" class="btn btn-primary btn-lg mt-3">
+                Go to Dashboard
+            </a>
+        {% else %}
+            <a href="/register" class="btn btn-primary btn-lg mt-3">
+                Get Started
+            </a>
+
+            <a href="/login" class="btn btn-outline-success btn-lg mt-3">
+                Login
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="row mt-5">
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>🔒 Privacy First</h4>
+                    <p>
+                        Share only the medical information you want.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>⚡ Instant Access</h4>
+                    <p>
+                        Emergency responders can access critical details quickly.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>📱 QR Powered</h4>
+                    <p>
+                        Generate and share emergency QR codes anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </div>
 
 {% endblock %}
