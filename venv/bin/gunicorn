@@ -1,4 +1,4 @@
-#!/Users/vrksatishphotography/medibridge/venv/bin/python3.14
+#!/home/sreeshanth/medibridge/venv/bin/python
 import sys
 from gunicorn.app.wsgiapp import run
 if __name__ == '__main__':
