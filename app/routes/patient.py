@@ -71,7 +71,7 @@ def qr_page():
     db.session.add(qr_record)
     db.session.commit()
 
-    emergency_url = f"http://192.168.1.3:5001/emergency/{token}"
+    emergency_url = f"http://10.235.58.234:5001/emergency/{token}"
 
     qr_image = generate_qr_code(
         emergency_url,
