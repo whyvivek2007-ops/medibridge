@@ -1,0 +1,14 @@
+﻿[tool.ruff]
+line-length = 88
+
+[tool.mypy]
+python_version = "3.12"
+
+[tool.pylint]
+max-line-length = 88
+
+[tool.bandit]
+exclude_dirs = ["venv","venv_windows"]
+
+[tool.vulture]
+min_confidence = 60
