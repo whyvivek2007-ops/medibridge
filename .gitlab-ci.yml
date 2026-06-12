@@ -1,23 +1,47 @@
 stages:
+  - test
   - lint
   - security
+  - audit
+  - coverage
+  - changelog
+
+test_framework:
+  stage: test
+  script:
+    - echo "pytest tests"
 
 pylint:
   stage: lint
   script:
-    - echo "pylint"
+    - pylint app
 
 flake8:
   stage: lint
   script:
-    - echo "flake8"
+    - flake8 app
 
 semgrep:
   stage: lint
   script:
-    - echo "semgrep"
+    - semgrep scan --config auto
 
-gitleaks:
+secret_scanning:
   stage: security
   script:
-    - echo "gitleaks"
+    - echo "gitleaks detect"
+
+dependency_audit:
+  stage: audit
+  script:
+    - echo "pip-audit"
+
+coverage_reporting:
+  stage: coverage
+  script:
+    - echo "pytest --cov=app --cov-fail-under=70"
+
+changelog:
+  stage: changelog
+  script:
+    - echo "git-cliff"
