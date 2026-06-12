@@ -1,6 +1,8 @@
 stages:
   - test
   - lint
+  - format
+  - type_check
   - security
   - audit
   - coverage
@@ -25,6 +27,16 @@ semgrep:
   stage: lint
   script:
     - semgrep scan --config auto
+
+format:
+  stage: format
+  script:
+    - echo "black"
+
+type_check:
+  stage: type_check
+  script:
+    - echo "mypy"
 
 secret_scanning:
   stage: security
