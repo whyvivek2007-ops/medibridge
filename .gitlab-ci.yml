@@ -1,5 +1,8 @@
 stages:
-  - test
+  - lint
+<<<<<<< HEAD
+  - format
+  - type_check
   - security
   - audit
   - coverage
@@ -10,6 +13,36 @@ test_framework:
   script:
     - echo "pytest tests"
 
+=======
+  - security
+
+>>>>>>> d7b4161 (Add compliance checker tools)
+pylint:
+  stage: lint
+  script:
+    - pylint app
+
+flake8:
+  stage: lint
+  script:
+    - flake8 app
+
+semgrep:
+  stage: lint
+  script:
+    - semgrep scan --config auto
+
+flake8:
+  stage: lint
+  script:
+    - echo "flake8"
+
+semgrep:
+  stage: lint
+  script:
+    - echo "semgrep"
+
+<<<<<<< HEAD
 secret_scanning:
   stage: security
   script:
@@ -29,3 +62,9 @@ changelog:
   stage: changelog
   script:
     - echo "git-cliff"
+=======
+gitleaks:
+  stage: security
+  script:
+    - echo "gitleaks"
+>>>>>>> d7b4161 (Add compliance checker tools)
