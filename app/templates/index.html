@@ -3,27 +3,26 @@
 {% block content %}
 
 <section class="text-center py-5">
-    <h1 class="display-3 fw-bold text-primary">
-        MediBridge
+    <h1 class="display-3 fw-bold text-primary" data-i18n="app.name">
+        {{ _("app.name") }}
     </h1>
 
-    <p class="lead mt-3">
-        Privacy-controlled emergency medical QR codes that provide
-        instant access to critical health information when it matters most.
+    <p class="lead mt-3" data-i18n="home.tagline">
+        {{ _("home.tagline") }}
     </p>
 
     <div class="mt-4">
         {% if current_user.is_authenticated %}
-            <a href="/dashboard" class="btn btn-primary btn-lg">
-                Go to Dashboard
+            <a href="{{ url_for('patient.dashboard') }}" class="btn btn-primary btn-lg" data-i18n="home.go_dashboard">
+                {{ _("home.go_dashboard") }}
             </a>
         {% else %}
-            <a href="/register" class="btn btn-primary btn-lg me-2">
-                Get Started
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg me-2" data-i18n="home.get_started">
+                {{ _("home.get_started") }}
             </a>
 
-            <a href="/login" class="btn btn-outline-success btn-lg">
-                Login
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline-success btn-lg" data-i18n="nav.login">
+                {{ _("nav.login") }}
             </a>
         {% endif %}
     </div>
@@ -33,21 +32,12 @@
 
 <section>
     <div class="row text-center">
-
         <div class="col-md-4 mb-4">
             <div class="card shadow h-100">
                 <div class="card-body">
-
-                    <h3>🩺</h3>
-
-                    <h4>Health Profile</h4>
-
-                    <p>
-                        Store important medical information such as
-                        blood group, allergies, medications and
-                        emergency contacts.
-                    </p>
-
+                    <h3>HP</h3>
+                    <h4 data-i18n="home.health_profile">{{ _("home.health_profile") }}</h4>
+                    <p data-i18n="home.health_profile_text">{{ _("home.health_profile_text") }}</p>
                 </div>
             </div>
         </div>
@@ -55,16 +45,9 @@
         <div class="col-md-4 mb-4">
             <div class="card shadow h-100">
                 <div class="card-body">
-
-                    <h3>🔒</h3>
-
-                    <h4>Privacy Control</h4>
-
-                    <p>
-                        Decide exactly what information can be shared
-                        during emergency situations.
-                    </p>
-
+                    <h3>PC</h3>
+                    <h4 data-i18n="home.privacy_control">{{ _("home.privacy_control") }}</h4>
+                    <p data-i18n="home.privacy_control_text">{{ _("home.privacy_control_text") }}</p>
                 </div>
             </div>
         </div>
@@ -72,55 +55,43 @@
         <div class="col-md-4 mb-4">
             <div class="card shadow h-100">
                 <div class="card-body">
-
-                    <h3>📱</h3>
-
-                    <h4>Emergency QR</h4>
-
-                    <p>
-                        Generate secure QR codes that allow quick
-                        access to critical health information.
-                    </p>
-
+                    <h3>QR</h3>
+                    <h4 data-i18n="home.emergency_qr">{{ _("home.emergency_qr") }}</h4>
+                    <p data-i18n="home.emergency_qr_text">{{ _("home.emergency_qr_text") }}</p>
                 </div>
             </div>
         </div>
-
     </div>
 </section>
 
 <hr class="my-5">
 
 <section>
-
-    <h2 class="text-center mb-5">
-        How MediBridge Works
+    <h2 class="text-center mb-5" data-i18n="home.how_it_works">
+        {{ _("home.how_it_works") }}
     </h2>
 
     <div class="row text-center">
-
         <div class="col-md-3">
-            <h4>1️⃣ Register</h4>
-            <p>Create your MediBridge account.</p>
+            <h4 data-i18n="home.step_register">{{ _("home.step_register") }}</h4>
+            <p data-i18n="home.step_register_text">{{ _("home.step_register_text") }}</p>
         </div>
 
         <div class="col-md-3">
-            <h4>2️⃣ Complete Profile</h4>
-            <p>Add your medical information.</p>
+            <h4 data-i18n="home.step_profile">{{ _("home.step_profile") }}</h4>
+            <p data-i18n="home.step_profile_text">{{ _("home.step_profile_text") }}</p>
         </div>
 
         <div class="col-md-3">
-            <h4>3️⃣ Generate QR</h4>
-            <p>Create a secure emergency QR code.</p>
+            <h4 data-i18n="home.step_qr">{{ _("home.step_qr") }}</h4>
+            <p data-i18n="home.step_qr_text">{{ _("home.step_qr_text") }}</p>
         </div>
 
         <div class="col-md-3">
-            <h4>4️⃣ Emergency Access</h4>
-            <p>Authorized users can access emergency data.</p>
+            <h4 data-i18n="home.step_access">{{ _("home.step_access") }}</h4>
+            <p data-i18n="home.step_access_text">{{ _("home.step_access_text") }}</p>
         </div>
-
     </div>
-
 </section>
 
 {% endblock %}

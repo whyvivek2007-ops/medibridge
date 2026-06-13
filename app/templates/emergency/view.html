@@ -3,28 +3,22 @@
 {% block content %}
 
 <div class="row justify-content-center">
-
     <div class="col-lg-8">
-
         <div class="card shadow-lg border-danger">
-
             <div class="card-header bg-danger text-white text-center">
-                <h2 class="mb-0">
-                    🚨 Emergency Medical Information
-                </h2>
+                <h2 class="mb-0" data-i18n="emergency.title">{{ _("emergency.title") }}</h2>
             </div>
 
             <div class="card-body">
-
                 <div class="alert alert-warning">
-                    <strong>Emergency Access Only</strong><br>
-                    This information has been shared by the patient for emergency situations.
+                    <strong data-i18n="emergency.access_only">{{ _("emergency.access_only") }}</strong><br>
+                    <span data-i18n="emergency.access_intro">{{ _("emergency.access_intro") }}</span>
                 </div>
 
                 {% if profile.share_blood_group %}
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h5>🩸 Blood Group</h5>
+                        <h5 data-i18n="profile.blood_group">{{ _("profile.blood_group") }}</h5>
                         <p class="fw-bold">{{ profile.blood_group }}</p>
                     </div>
                 </div>
@@ -33,7 +27,7 @@
                 {% if profile.share_allergies %}
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h5>⚠ Allergies</h5>
+                        <h5 data-i18n="profile.allergies">{{ _("profile.allergies") }}</h5>
                         <p>{{ profile.allergies }}</p>
                     </div>
                 </div>
@@ -42,7 +36,7 @@
                 {% if profile.share_medications %}
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h5>💊 Medications</h5>
+                        <h5 data-i18n="profile.medications">{{ _("profile.medications") }}</h5>
                         <p>{{ profile.medications }}</p>
                     </div>
                 </div>
@@ -51,7 +45,7 @@
                 {% if profile.share_medical_conditions %}
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h5>🏥 Medical Conditions</h5>
+                        <h5 data-i18n="profile.medical_conditions">{{ _("profile.medical_conditions") }}</h5>
                         <p>{{ profile.medical_conditions }}</p>
                     </div>
                 </div>
@@ -60,18 +54,14 @@
                 {% if profile.share_emergency_contact %}
                 <div class="card mb-3">
                     <div class="card-body">
-                        <h5>📞 Emergency Contact</h5>
+                        <h5 data-i18n="profile.emergency_contact">{{ _("profile.emergency_contact") }}</h5>
                         <p>{{ profile.emergency_contact }}</p>
                     </div>
                 </div>
                 {% endif %}
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}

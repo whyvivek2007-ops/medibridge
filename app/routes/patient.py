@@ -49,7 +49,7 @@ def profile():
         db.session.add(profile)
         db.session.commit()
 
-        flash("Profile and privacy preferences saved successfully", "success")
+        flash("messages.profile_saved", "success")
         return redirect(url_for("patient.profile"))
 
     return render_template("patient/profile.html", profile=profile)

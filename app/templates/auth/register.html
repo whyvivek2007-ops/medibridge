@@ -3,64 +3,43 @@
 {% block content %}
 
 <div class="row justify-content-center">
-
     <div class="col-md-6">
-
         <div class="card shadow-lg border-0">
-
             <div class="card-header bg-primary text-white text-center">
-                <h3>📝 Create Account</h3>
+                <h3 data-i18n="auth.register_title">{{ _("auth.register_title") }}</h3>
             </div>
 
             <div class="card-body">
-
                 <form method="POST">
-
                     <div class="mb-3">
-                        <label>Full Name</label>
-                        <input type="text"
-                               name="full_name"
-                               class="form-control"
-                               required>
+                        <label data-i18n="auth.full_name">{{ _("auth.full_name") }}</label>
+                        <input type="text" name="full_name" class="form-control" required>
                     </div>
 
                     <div class="mb-3">
-                        <label>Email</label>
-                        <input type="email"
-                               name="email"
-                               class="form-control"
-                               required>
+                        <label data-i18n="auth.email">{{ _("auth.email") }}</label>
+                        <input type="email" name="email" class="form-control" required>
                     </div>
 
                     <div class="mb-3">
-                        <label>Password</label>
-                        <input type="password"
-                               name="password"
-                               class="form-control"
-                               required>
+                        <label data-i18n="auth.password">{{ _("auth.password") }}</label>
+                        <input type="password" name="password" class="form-control" required>
                     </div>
 
-                    <button class="btn btn-primary w-100">
-                        Register
+                    <button class="btn btn-primary w-100" data-i18n="nav.register">
+                        {{ _("nav.register") }}
                     </button>
-
                 </form>
 
                 <hr>
 
                 <p class="text-center">
-                    Already have an account?
-                    <a href="/login">
-                        Login
-                    </a>
+                    <span data-i18n="auth.have_account">{{ _("auth.have_account") }}</span>
+                    <a href="{{ url_for('auth.login') }}" data-i18n="nav.login">{{ _("nav.login") }}</a>
                 </p>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}

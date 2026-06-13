@@ -20,7 +20,7 @@ def register():
 
         existing_user = User.query.filter_by(email=email).first()
         if existing_user:
-            flash("Email already registered. Please login.", "warning")
+            flash("messages.email_registered", "warning")
             return redirect(url_for("auth.login"))
 
         password_hash = bcrypt.generate_password_hash(password).decode("utf-8")
@@ -34,7 +34,7 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
-        flash("Registration successful. Please login.", "success")
+        flash("messages.registration_success", "success")
         return redirect(url_for("auth.login"))
 
     return render_template("auth/register.html")
@@ -50,10 +50,10 @@ def login():
 
         if user and bcrypt.check_password_hash(user.password_hash, password):
             login_user(user)
-            flash("Login successful.", "success")
+            flash("messages.login_success", "success")
             return redirect(url_for("patient.dashboard"))
 
-        flash("Invalid email or password.", "danger")
+        flash("messages.invalid_credentials", "danger")
 
     return render_template("auth/login.html")
 
@@ -62,5 +62,5 @@ def login():
 @login_required
 def logout():
     logout_user()
-    flash("Logged out successfully.", "info")
+    flash("messages.logout_success", "info")
     return redirect(url_for("auth.login"))

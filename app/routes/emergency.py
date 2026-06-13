@@ -14,13 +14,13 @@ def emergency_view(token):
     if not qr_record:
         return render_template(
             "emergency/invalid.html",
-            message="Invalid QR code."
+            message_key="messages.invalid_qr"
         )
 
     if qr_record.expires_at < datetime.utcnow():
         return render_template(
             "emergency/invalid.html",
-            message="This QR code has expired."
+            message_key="messages.expired_qr"
         )
 
     profile = PatientProfile.query.filter_by(
@@ -30,7 +30,7 @@ def emergency_view(token):
     if not profile:
         return render_template(
             "emergency/invalid.html",
-            message="No patient profile found."
+            message_key="messages.no_patient_profile"
         )
 
     return render_template(

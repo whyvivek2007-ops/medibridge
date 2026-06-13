@@ -3,31 +3,24 @@
 {% block content %}
 
 <div class="text-center mb-5">
-    <h1 class="fw-bold">
-        Welcome, {{ current_user.full_name }}
+    <h1 class="fw-bold" data-i18n="dashboard.welcome" data-i18n-name="{{ current_user.full_name }}">
+        {{ _("dashboard.welcome", name=current_user.full_name) }}
     </h1>
 
-    <p class="text-muted">
-        Manage your health profile and emergency QR codes.
+    <p class="text-muted" data-i18n="dashboard.subtitle">
+        {{ _("dashboard.subtitle") }}
     </p>
 </div>
 
 {% if profile %}
 
 <div class="row">
-
     <div class="col-md-4 mb-4">
         <div class="card shadow border-primary">
             <div class="card-body text-center">
-
-                <h3>🩸</h3>
-
-                <h5>Blood Group</h5>
-
-                <p class="fw-bold">
-                    {{ profile.blood_group }}
-                </p>
-
+                <h3>BG</h3>
+                <h5 data-i18n="dashboard.blood_group">{{ _("dashboard.blood_group") }}</h5>
+                <p class="fw-bold">{{ profile.blood_group }}</p>
             </div>
         </div>
     </div>
@@ -35,15 +28,9 @@
     <div class="col-md-4 mb-4">
         <div class="card shadow border-success">
             <div class="card-body text-center">
-
-                <h3>📞</h3>
-
-                <h5>Emergency Contact</h5>
-
-                <p class="fw-bold">
-                    {{ profile.emergency_contact }}
-                </p>
-
+                <h3>ICE</h3>
+                <h5 data-i18n="dashboard.emergency_contact">{{ _("dashboard.emergency_contact") }}</h5>
+                <p class="fw-bold">{{ profile.emergency_contact }}</p>
             </div>
         </div>
     </div>
@@ -51,47 +38,32 @@
     <div class="col-md-4 mb-4">
         <div class="card shadow border-warning">
             <div class="card-body text-center">
-
-                <h3>📱</h3>
-
-                <h5>QR Access</h5>
-
-                <p>
-                    Generate and manage emergency QR codes.
-                </p>
-
+                <h3>QR</h3>
+                <h5 data-i18n="dashboard.qr_access">{{ _("dashboard.qr_access") }}</h5>
+                <p data-i18n="dashboard.qr_access_text">{{ _("dashboard.qr_access_text") }}</p>
             </div>
         </div>
     </div>
-
 </div>
 
 <div class="text-center mt-4">
-
-    <a href="/profile" class="btn btn-primary btn-lg me-2">
-        Edit Profile
+    <a href="{{ url_for('patient.profile') }}" class="btn btn-primary btn-lg me-2" data-i18n="dashboard.edit_profile">
+        {{ _("dashboard.edit_profile") }}
     </a>
 
-    <a href="/qr" class="btn btn-success btn-lg">
-        Generate QR
+    <a href="{{ url_for('patient.qr_page') }}" class="btn btn-success btn-lg" data-i18n="dashboard.generate_qr">
+        {{ _("dashboard.generate_qr") }}
     </a>
-
 </div>
 
 {% else %}
 
 <div class="alert alert-warning text-center">
-
-    <h4>No Profile Found</h4>
-
-    <p>
-        Complete your profile to start using MediBridge.
-    </p>
-
-    <a href="/profile" class="btn btn-warning">
-        Complete Profile
+    <h4 data-i18n="dashboard.no_profile">{{ _("dashboard.no_profile") }}</h4>
+    <p data-i18n="dashboard.no_profile_text">{{ _("dashboard.no_profile_text") }}</p>
+    <a href="{{ url_for('patient.profile') }}" class="btn btn-warning" data-i18n="dashboard.complete_profile">
+        {{ _("dashboard.complete_profile") }}
     </a>
-
 </div>
 
 {% endif %}

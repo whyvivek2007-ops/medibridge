@@ -1,0 +1,5 @@
+{
+  "app": {"name": "மெடிபிரிட்ஜ்"},
+  "nav": {"greeting": "வணக்கம் {name}", "dashboard": "டாஷ்போர்டு", "profile": "சுயவிவரம்", "qr": "QR", "logout": "வெளியேறு", "login": "உள்நுழை", "register": "பதிவு", "language": "மொழி"},
+  "messages": {"copied": "கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது"}
+}

@@ -3,146 +3,94 @@
 {% block content %}
 
 <div class="row justify-content-center">
-
     <div class="col-lg-8">
-
         <div class="card shadow-lg border-0">
-
             <div class="card-header bg-primary text-white text-center">
-                <h2 class="mb-0">Patient Health Profile</h2>
+                <h2 class="mb-0" data-i18n="profile.title">{{ _("profile.title") }}</h2>
             </div>
 
             <div class="card-body p-4">
-
-                <p class="text-muted text-center mb-4">
-                    Keep your medical information updated for emergency access.
+                <p class="text-muted text-center mb-4" data-i18n="profile.intro">
+                    {{ _("profile.intro") }}
                 </p>
 
                 <form method="POST">
-
-                    <h4 class="mb-3">Personal Information</h4>
+                    <h4 class="mb-3" data-i18n="profile.personal_info">{{ _("profile.personal_info") }}</h4>
 
                     <div class="mb-3">
-                        <label class="form-label">Age</label>
-                        <input
-                            type="number"
-                            name="age"
-                            class="form-control"
-                            value="{{ profile.age if profile else '' }}"
-                        >
+                        <label class="form-label" data-i18n="profile.age">{{ _("profile.age") }}</label>
+                        <input type="number" name="age" class="form-control" value="{{ profile.age if profile else '' }}">
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Blood Group</label>
-                        <input
-                            type="text"
-                            name="blood_group"
-                            class="form-control"
-                            value="{{ profile.blood_group if profile else '' }}"
-                        >
+                        <label class="form-label" data-i18n="profile.blood_group">{{ _("profile.blood_group") }}</label>
+                        <input type="text" name="blood_group" class="form-control" value="{{ profile.blood_group if profile else '' }}">
                     </div>
 
                     <hr>
 
-                    <h4 class="mb-3">Medical Information</h4>
+                    <h4 class="mb-3" data-i18n="profile.medical_info">{{ _("profile.medical_info") }}</h4>
 
                     <div class="mb-3">
-                        <label class="form-label">Allergies</label>
-                        <textarea
-                            name="allergies"
-                            class="form-control"
-                            rows="3"
-                        >{{ profile.allergies if profile else '' }}</textarea>
+                        <label class="form-label" data-i18n="profile.allergies">{{ _("profile.allergies") }}</label>
+                        <textarea name="allergies" class="form-control" rows="3">{{ profile.allergies if profile else '' }}</textarea>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Medications</label>
-                        <textarea
-                            name="medications"
-                            class="form-control"
-                            rows="3"
-                        >{{ profile.medications if profile else '' }}</textarea>
+                        <label class="form-label" data-i18n="profile.medications">{{ _("profile.medications") }}</label>
+                        <textarea name="medications" class="form-control" rows="3">{{ profile.medications if profile else '' }}</textarea>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Medical Conditions</label>
-                        <textarea
-                            name="medical_conditions"
-                            class="form-control"
-                            rows="3"
-                        >{{ profile.medical_conditions if profile else '' }}</textarea>
+                        <label class="form-label" data-i18n="profile.medical_conditions">{{ _("profile.medical_conditions") }}</label>
+                        <textarea name="medical_conditions" class="form-control" rows="3">{{ profile.medical_conditions if profile else '' }}</textarea>
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label">Emergency Contact</label>
-                        <input
-                            type="text"
-                            name="emergency_contact"
-                            class="form-control"
-                            value="{{ profile.emergency_contact if profile else '' }}"
-                        >
+                        <label class="form-label" data-i18n="profile.emergency_contact">{{ _("profile.emergency_contact") }}</label>
+                        <input type="text" name="emergency_contact" class="form-control" value="{{ profile.emergency_contact if profile else '' }}">
                     </div>
 
                     <hr>
 
-                    <h4 class="mb-3">Privacy Controls</h4>
+                    <h4 class="mb-3" data-i18n="profile.privacy_controls">{{ _("profile.privacy_controls") }}</h4>
 
-                    <p class="text-muted">
-                        Choose which information can be viewed when someone scans your emergency QR code.
+                    <p class="text-muted" data-i18n="profile.privacy_intro">
+                        {{ _("profile.privacy_intro") }}
                     </p>
 
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="share_blood_group"
-                        {% if not profile or profile.share_blood_group %}checked{% endif %}>
-                        <label class="form-check-label">
-                            Share Blood Group
-                        </label>
+                        <input class="form-check-input" type="checkbox" name="share_blood_group" {% if not profile or profile.share_blood_group %}checked{% endif %}>
+                        <label class="form-check-label" data-i18n="profile.share_blood_group">{{ _("profile.share_blood_group") }}</label>
                     </div>
 
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="share_allergies"
-                        {% if not profile or profile.share_allergies %}checked{% endif %}>
-                        <label class="form-check-label">
-                            Share Allergies
-                        </label>
+                        <input class="form-check-input" type="checkbox" name="share_allergies" {% if not profile or profile.share_allergies %}checked{% endif %}>
+                        <label class="form-check-label" data-i18n="profile.share_allergies">{{ _("profile.share_allergies") }}</label>
                     </div>
 
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="share_medications"
-                        {% if not profile or profile.share_medications %}checked{% endif %}>
-                        <label class="form-check-label">
-                            Share Medications
-                        </label>
+                        <input class="form-check-input" type="checkbox" name="share_medications" {% if not profile or profile.share_medications %}checked{% endif %}>
+                        <label class="form-check-label" data-i18n="profile.share_medications">{{ _("profile.share_medications") }}</label>
                     </div>
 
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="share_medical_conditions"
-                        {% if not profile or profile.share_medical_conditions %}checked{% endif %}>
-                        <label class="form-check-label">
-                            Share Medical Conditions
-                        </label>
+                        <input class="form-check-input" type="checkbox" name="share_medical_conditions" {% if not profile or profile.share_medical_conditions %}checked{% endif %}>
+                        <label class="form-check-label" data-i18n="profile.share_medical_conditions">{{ _("profile.share_medical_conditions") }}</label>
                     </div>
 
                     <div class="form-check mb-4">
-                        <input class="form-check-input" type="checkbox" name="share_emergency_contact"
-                        {% if not profile or profile.share_emergency_contact %}checked{% endif %}>
-                        <label class="form-check-label">
-                            Share Emergency Contact
-                        </label>
+                        <input class="form-check-input" type="checkbox" name="share_emergency_contact" {% if not profile or profile.share_emergency_contact %}checked{% endif %}>
+                        <label class="form-check-label" data-i18n="profile.share_emergency_contact">{{ _("profile.share_emergency_contact") }}</label>
                     </div>
 
-                    <button class="btn btn-success btn-lg w-100">
-                        Save Profile
+                    <button class="btn btn-success btn-lg w-100" data-i18n="profile.save">
+                        {{ _("profile.save") }}
                     </button>
-
                 </form>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}

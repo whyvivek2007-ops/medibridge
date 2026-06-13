@@ -12,6 +12,15 @@ body {
     letter-spacing: 1px;
 }
 
+.language-switcher {
+    min-width: 120px;
+}
+
+[dir="rtl"] .navbar-nav {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
 .card {
     border: none;
     border-radius: 15px;

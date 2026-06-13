@@ -1,0 +1,111 @@
+{
+  "app": {
+    "name": "MediBridge"
+  },
+  "nav": {
+    "greeting": "Hi {name}",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "qr": "QR",
+    "logout": "Logout",
+    "login": "Login",
+    "register": "Register",
+    "language": "Language"
+  },
+  "languages": {
+    "en": "English",
+    "te": "Telugu",
+    "hi": "Hindi"
+  },
+  "auth": {
+    "login_title": "Login",
+    "register_title": "Create Account",
+    "full_name": "Full Name",
+    "email": "Email",
+    "password": "Password",
+    "no_account": "Don't have an account?",
+    "have_account": "Already have an account?"
+  },
+  "home": {
+    "tagline": "Privacy-controlled emergency medical QR codes that provide instant access to critical health information when it matters most.",
+    "go_dashboard": "Go to Dashboard",
+    "get_started": "Get Started",
+    "health_profile": "Health Profile",
+    "health_profile_text": "Store important medical information such as blood group, allergies, medications and emergency contacts.",
+    "privacy_control": "Privacy Control",
+    "privacy_control_text": "Decide exactly what information can be shared during emergency situations.",
+    "emergency_qr": "Emergency QR",
+    "emergency_qr_text": "Generate secure QR codes that allow quick access to critical health information.",
+    "how_it_works": "How MediBridge Works",
+    "step_register": "1 Register",
+    "step_register_text": "Create your MediBridge account.",
+    "step_profile": "2 Complete Profile",
+    "step_profile_text": "Add your medical information.",
+    "step_qr": "3 Generate QR",
+    "step_qr_text": "Create a secure emergency QR code.",
+    "step_access": "4 Emergency Access",
+    "step_access_text": "Authorized users can access emergency data."
+  },
+  "dashboard": {
+    "welcome": "Welcome, {name}",
+    "subtitle": "Manage your health profile and emergency QR codes.",
+    "blood_group": "Blood Group",
+    "emergency_contact": "Emergency Contact",
+    "qr_access": "QR Access",
+    "qr_access_text": "Generate and manage emergency QR codes.",
+    "edit_profile": "Edit Profile",
+    "generate_qr": "Generate QR",
+    "no_profile": "No Profile Found",
+    "no_profile_text": "Complete your profile to start using MediBridge.",
+    "complete_profile": "Complete Profile"
+  },
+  "profile": {
+    "title": "Patient Health Profile",
+    "intro": "Keep your medical information updated for emergency access.",
+    "personal_info": "Personal Information",
+    "age": "Age",
+    "blood_group": "Blood Group",
+    "medical_info": "Medical Information",
+    "allergies": "Allergies",
+    "medications": "Medications",
+    "medical_conditions": "Medical Conditions",
+    "emergency_contact": "Emergency Contact",
+    "privacy_controls": "Privacy Controls",
+    "privacy_intro": "Choose which information can be viewed when someone scans your emergency QR code.",
+    "share_blood_group": "Share Blood Group",
+    "share_allergies": "Share Allergies",
+    "share_medications": "Share Medications",
+    "share_medical_conditions": "Share Medical Conditions",
+    "share_emergency_contact": "Share Emergency Contact",
+    "save": "Save Profile"
+  },
+  "qr": {
+    "title": "Emergency QR Code",
+    "intro": "Share this QR code only in emergency situations.",
+    "emergency_url": "Emergency URL",
+    "token": "Token:",
+    "expires": "Expires:",
+    "open": "Open Emergency Page",
+    "back_dashboard": "Back to Dashboard"
+  },
+  "emergency": {
+    "title": "Emergency Medical Information",
+    "access_only": "Emergency Access Only",
+    "access_intro": "This information has been shared by the patient for emergency situations.",
+    "invalid_title": "Invalid QR Code",
+    "return_home": "Return Home"
+  },
+  "messages": {
+    "email_registered": "Email already registered. Please login.",
+    "registration_success": "Registration successful. Please login.",
+    "login_success": "Login successful.",
+    "invalid_credentials": "Invalid email or password.",
+    "logout_success": "Logged out successfully.",
+    "login_required": "Please log in to access this page.",
+    "profile_saved": "Profile and privacy preferences saved successfully.",
+    "invalid_qr": "Invalid QR code.",
+    "expired_qr": "This QR code has expired.",
+    "no_patient_profile": "No patient profile found.",
+    "copied": "Copied to clipboard"
+  }
+}

@@ -3,31 +3,23 @@
 {% block content %}
 
 <div class="row justify-content-center">
-
     <div class="col-md-6">
-
         <div class="card shadow border-danger">
-
             <div class="card-body text-center p-5">
-
-                <h1 class="text-danger">
-                    ❌ Invalid QR Code
+                <h1 class="text-danger" data-i18n="emergency.invalid_title">
+                    {{ _("emergency.invalid_title") }}
                 </h1>
 
-                <p class="lead mt-3">
-                    {{ message }}
+                <p class="lead mt-3" data-i18n="{{ message_key }}">
+                    {{ _(message_key) }}
                 </p>
 
-                <a href="/" class="btn btn-primary mt-3">
-                    Return Home
+                <a href="{{ url_for('patient.index') }}" class="btn btn-primary mt-3" data-i18n="emergency.return_home">
+                    {{ _("emergency.return_home") }}
                 </a>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}

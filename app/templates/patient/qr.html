@@ -3,92 +3,58 @@
 {% block content %}
 
 <div class="row justify-content-center">
-
     <div class="col-lg-8">
-
         <div class="card shadow-lg border-0">
-
             <div class="card-header bg-success text-white text-center">
-                <h2 class="mb-0">Emergency QR Code</h2>
+                <h2 class="mb-0" data-i18n="qr.title">{{ _("qr.title") }}</h2>
             </div>
 
             <div class="card-body text-center p-4">
-
-                <p class="lead">
-                    Share this QR code only in emergency situations.
+                <p class="lead" data-i18n="qr.intro">
+                    {{ _("qr.intro") }}
                 </p>
 
                 <img
                     src="{{ url_for('static', filename=qr_image) }}"
                     class="img-fluid border rounded p-3 bg-light mb-4"
                     style="max-width:300px;"
+                    alt="{{ _("qr.title") }}"
                 >
 
                 <div class="alert alert-info">
-
-                    <strong>Emergency URL</strong>
-
+                    <strong data-i18n="qr.emergency_url">{{ _("qr.emergency_url") }}</strong>
                     <br><br>
-
                     <a href="{{ emergency_url }}" target="_blank">
                         {{ emergency_url }}
                     </a>
-
                 </div>
 
                 <div class="card mb-3">
-
                     <div class="card-body">
-
-                        <p>
-                            <strong>Token:</strong>
-                        </p>
-
+                        <p><strong data-i18n="qr.token">{{ _("qr.token") }}</strong></p>
                         <code>{{ token }}</code>
-
                     </div>
-
                 </div>
 
                 <div class="card mb-4">
-
                     <div class="card-body">
-
-                        <p>
-                            <strong>Expires:</strong>
-                        </p>
-
+                        <p><strong data-i18n="qr.expires">{{ _("qr.expires") }}</strong></p>
                         <p>{{ expiry }}</p>
-
                     </div>
-
                 </div>
 
                 <div class="d-grid gap-2">
-
-                    <a
-                        href="/emergency/{{ token }}"
-                        class="btn btn-danger btn-lg"
-                        target="_blank"
-                    >
-                        Open Emergency Page
+                    <a href="{{ url_for('emergency.emergency_view', token=token) }}" class="btn btn-danger btn-lg" target="_blank" data-i18n="qr.open">
+                        {{ _("qr.open") }}
                     </a>
 
-                    <a
-                        href="/dashboard"
-                        class="btn btn-primary"
-                    >
-                        Back to Dashboard
+                    <a href="{{ url_for('patient.dashboard') }}" class="btn btn-primary" data-i18n="qr.back_dashboard">
+                        {{ _("qr.back_dashboard") }}
                     </a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}
