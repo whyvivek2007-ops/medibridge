@@ -6,7 +6,8 @@ python-dotenv
 PyMySQL
 qrcode[pil]
 Pillow
-gunicornpytest
+gunicorn
+pytest
 pytest-cov
 pip-audit
 gitleaks
