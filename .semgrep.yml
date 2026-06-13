@@ -1,1 +1,6 @@
-﻿rules: []
+rules:
+  - id: example-rule
+    pattern: eval(...)
+    message: Avoid eval
+    languages: [python]
+    severity: WARNING
