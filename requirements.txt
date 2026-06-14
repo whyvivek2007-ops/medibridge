@@ -10,5 +10,3 @@ gunicorn
 pytest
 pytest-cov
 pip-audit
-gitleaks
-git-cliff
